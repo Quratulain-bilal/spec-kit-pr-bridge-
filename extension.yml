@@ -6,7 +6,7 @@ extension:
   version: "1.0.0"
   description: "Auto-generate pull request descriptions, checklists, and summaries from spec artifacts"
   author: "Quratulain-bilal"
-  repository: "https://github.com/Quratulain-bilal/spec-kit-pr-bridge"
+  repository: "https://github.com/luhcow/spec-kit-pr-bridge"
   license: "MIT"
 
 requires:
@@ -14,19 +14,19 @@ requires:
 
 provides:
   commands:
-    - name: speckit.pr.generate
-      file: commands/speckit.pr.generate.md
+    - name: speckit.pr-bridge.generate
+      file: commands/speckit.pr-bridge.generate.md
       description: "Generate a complete PR description with title, summary, and requirement checklist from spec artifacts"
-    - name: speckit.pr.checklist
-      file: commands/speckit.pr.checklist.md
+    - name: speckit.pr-bridge.checklist
+      file: commands/speckit.pr-bridge.checklist.md
       description: "Generate a reviewer checklist that maps each spec requirement to its implementing files"
-    - name: speckit.pr.summary
-      file: commands/speckit.pr.summary.md
+    - name: speckit.pr-bridge.summary
+      file: commands/speckit.pr-bridge.summary.md
       description: "Generate a concise change summary comparing spec intent with actual implementation"
 
 hooks:
   after_implement:
-    command: speckit.pr.generate
+    command: speckit.pr-bridge.generate
     optional: true
     prompt: "Generate a pull request description from the spec artifacts?"
     description: "Auto-generate PR description after implementation is complete"
